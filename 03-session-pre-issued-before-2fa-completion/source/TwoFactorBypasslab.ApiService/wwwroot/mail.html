@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" class="h-full antialiased">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo Mailbox · Shoply</title>
+<link rel="stylesheet" href="./src/output.css">
+</head>
+<body class="min-h-full flex flex-col">
+  <main class="min-h-screen flex-1 flex flex-col justify-center items-center gap-4 p-2">
+    <a href="./index.html" class="flex items-center justify-center gap-1 text-primary"><svg class="w-12 h-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span class="text-[30px] font-bold">Shoply</span></a>
+    <div class="bg-white shadow-sm p-6 space-y-2 rounded w-full max-w-md">
+      <div>
+        <h2>Demo mailbox</h2>
+        <p>The latest message sent to the player account.</p>
+      </div>
+      <p id="msg" class="hidden"></p>
+      <div id="mail" class="hidden border border-border p-4 space-y-3">
+        <div class="text-sm text-text-secondary space-y-1">
+          <div>To: <span id="mail-to" class="text-primary"></span></div>
+          <div>Subject: <span id="mail-subject" class="text-primary"></span></div>
+        </div>
+        <hr class="border-border">
+        <p>Your verification code</p>
+        <div id="mail-code" class="text-3xl font-bold text-primary"></div>
+      </div>
+      <button type="button" id="refresh" class="btn btn-secondary w-fit px-4">Refresh</button>
+      <p><a href="./login.html" class="link">Back to sign in</a></p>
+    </div>
+
+    <button type="button" data-source-open class="link">View backend source</button>
+  </main>
+
+  <footer class="bg-surface p-4 min-h-37.5">
+    <h1 class="text-white text-center">Shoply</h1>
+    <ul class="flex flex-col md:flex-row items-center justify-center md:space-x-4 my-4">
+      <li><a href="#" class="text-white hover:underline">Conditions of Use</a></li>
+      <li><a href="#" class="text-white hover:underline">Privacy Notice</a></li>
+      <li><a href="#" class="text-white hover:underline">Help</a></li>
+      <li><a href="#" class="text-white hover:underline">About Us</a></li>
+    </ul>
+    <p class="text-[#b5c0d1] text-center">&copy; 2026 Shoply.com, Inc. or its affiliates</p>
+    <p class="text-[#b5c0d1] text-center text-xs mt-1">Training lab environment. No real orders are processed.</p>
+  </footer>
+  <div id="source-modal" class="hidden fixed inset-0 z-70 items-center justify-center bg-black/40 p-4">
+    <div class="bg-white rounded p-4 w-full max-w-4xl max-h-[90vh] flex flex-col gap-3">
+      <div class="flex items-center justify-between gap-2">
+        <h2 class="text-xl">Backend source</h2>
+        <button type="button" data-source-close class="btn w-fit px-3">Close</button>
+      </div>
+      <p>The server code behind this shop. Read it and find the flaw.</p>
+      <div id="source-tabs" class="flex flex-wrap gap-2"></div>
+      <div class="flex-1 overflow-auto border border-border bg-background text-xs font-mono">
+        <div class="flex min-w-max">
+          <pre id="source-gutter" class="p-3 text-right text-gray-400 select-none"></pre>
+          <pre id="source-code" class="p-3 text-primary"></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="./js/common.js"></script>
+  <script src="./js/source.js"></script>
+  <script>
+    var msg = document.getElementById("msg");
+    var mail = document.getElementById("mail");
+
+    async function load() {
+      msg.classList.add("hidden");
+      mail.classList.add("hidden");
+
+      var r = await request("/inbox/player");
+
+      if (r.ok && r.data && typeof r.data === "object") {
+        document.getElementById("mail-to").textContent = r.data.to;
+        document.getElementById("mail-subject").textContent = r.data.subject;
+        document.getElementById("mail-code").textContent = r.data.code;
+        mail.classList.remove("hidden");
+        return;
+      }
+
+      showMsg(msg, r.ok ? errorText(r, "No active verification email.") : "Could not load the mailbox.", r.ok ? "warn" : "error");
+      msg.classList.remove("hidden");
+    }
+
+    document.getElementById("refresh").addEventListener("click", load);
+    load();
+  </script>
+</body>
+</html>

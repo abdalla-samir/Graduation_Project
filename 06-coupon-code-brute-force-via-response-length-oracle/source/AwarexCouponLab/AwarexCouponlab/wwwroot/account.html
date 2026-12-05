@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en" class="h-full antialiased">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Account &middot; Shoply</title>
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/output.css">
+</head>
+<body class="min-h-full flex flex-col">
+
+  <header class="bg-surface p-4 flex justify-between items-center gap-6 relative h-17.5">
+    <button type="button" data-menu-open="mobile-sidebar" class="block md:hidden cursor-pointer text-white" aria-label="Open menu"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <a href="./index.html" class="text-white text-2xl font-bold">Shoply</a>
+    <form action="./products.html" method="get" class="flex-1 hidden md:flex text-primary">
+      <input name="search" type="search" placeholder="Search Shoply" class="bg-white text-text-secondary">
+      <button type="submit" class="btn btn-secondary rounded-none px-3 w-fit" aria-label="Search"><svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></button>
+    </form>
+    <div>
+      <button type="button" data-menu-open="account-menu" class="md:flex flex-col items-start hidden text-white text-xs cursor-pointer">
+        <span>Hello, <span data-user-name class="capitalize">Sign in</span></span>
+        <span class="flex items-center font-bold">Account &amp; Lists <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+      </button>
+      <div id="account-menu" data-panel data-closed="-translate-y-full" data-opened="translate-y-0" class="bg-white absolute top-0 left-0 w-full z-60 transition ease-out duration-300 -translate-y-full">
+        <section>
+          <div class="p-3 border-y-2 border-border flex items-center justify-between">
+            <h3>Account &amp; Lists</h3>
+            <button type="button" data-menu-close class="cursor-pointer" aria-label="Close"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+          </div>
+          <ul>
+            <li data-out hidden><a href="./login.html" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1"><svg class="w-5 h-5 text-primary group-hover:text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/></svg>Login</a></li>
+            <li data-in hidden><button type="button" data-logout class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1 w-full cursor-pointer text-left"><svg class="w-5 h-5 text-primary group-hover:text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>Logout</button></li>
+          </ul>
+        </section>
+        <section>
+          <h3 class="p-3 border-b-2 border-border">Your Account</h3>
+          <ul>
+            <li><a href="./account.html" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1"><svg class="w-5 h-5 text-primary group-hover:text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Your Account</a></li>
+            <li><a href="./cart.html" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1"><svg class="w-5 h-5 text-primary group-hover:text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>Shopping Cart</a></li>
+            <li><button type="button" data-source-open class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1 w-full cursor-pointer text-left"><svg class="w-5 h-5 text-primary group-hover:text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>View Source</button></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+    <button type="button" data-source-open class="hidden md:block text-white text-xs border border-white/60 rounded px-2 py-1 cursor-pointer hover:bg-white/10 transition">View Source</button>
+    <button type="button" data-flag-open data-in hidden class="hidden md:block text-white text-xs border border-white/60 rounded px-2 py-1 cursor-pointer hover:bg-white/10 transition">Submit Flag</button>
+    <a href="./cart.html" class="text-white flex items-center text-sm font-bold gap-1"><svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg><span>Cart</span></a>
+  </header>
+<nav class="bg-primary text-sm px-4 py-2 relative md:flex gap-4 text-white hidden overflow-auto"><ul class="flex flex-1 gap-4"><li><a href="./products.html?category=electronics" class="p-1 text-white rounded-full whitespace-nowrap">Electronics</a></li><li><a href="./products.html?category=computers-accessories" class="p-1 text-white rounded-full whitespace-nowrap">Computers & Accessories</a></li><li><a href="./products.html?category=mobiles-tablets" class="p-1 text-white rounded-full whitespace-nowrap">Mobiles & Tablets</a></li><li><a href="./products.html?category=fashion" class="p-1 text-white rounded-full whitespace-nowrap">Fashion</a></li><li><a href="./products.html?category=home-living" class="p-1 text-white rounded-full whitespace-nowrap">Home & Living</a></li><li><a href="./products.html?category=beauty" class="p-1 text-white rounded-full whitespace-nowrap">Beauty & Personal Care</a></li><li><a href="./products.html?category=sports" class="p-1 text-white rounded-full whitespace-nowrap">Sports & Outdoors</a></li><li><a href="./products.html?category=gaming" class="p-1 text-white rounded-full whitespace-nowrap">Gaming</a></li><li><a href="./products.html?category=toys-kids" class="p-1 text-white rounded-full whitespace-nowrap">Toys & Kids</a></li><li><a href="./offers.html" class="p-1 text-white rounded-full whitespace-nowrap">Offers</a></li></ul></nav>
+  <div id="banner" class="hidden bg-white border-b-2 border-secondary p-3 text-center font-medium text-primary">Correct! Challenge solved.</div>
+
+  <div id="mobile-sidebar" data-panel data-closed="-translate-x-full" data-opened="translate-x-0" class="md:hidden w-70 bg-white fixed h-screen overflow-auto inset-0 z-60 transition-transform duration-300 -translate-x-full">
+    <div class="p-3 flex items-center justify-between">
+      <a href="./index.html" class="flex items-center justify-center gap-1 text-primary"><span class="text-[30px] font-bold">Shoply</span></a>
+      <button type="button" data-menu-close class="cursor-pointer" aria-label="Close"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <section>
+      <h3 class="p-3 border-b-2 border-border">Shop</h3>
+      <ul><li><a href="./index.html" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1"><svg class="w-5 h-5 text-primary group-hover:text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>Home</a></li><li><a href="./products.html" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1"><svg class="w-5 h-5 text-primary group-hover:text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 8-9-5-9 5v8l9 5 9-5z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/></svg>All Products</a></li><li><a href="./offers.html" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1"><svg class="w-5 h-5 text-primary group-hover:text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1"/></svg>Offers</a></li><li><a href="./cart.html" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1"><svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>Shopping Cart</a></li></ul>
+    </section>
+    <section>
+      <h3 class="p-3 border-b-2 border-border">Accounts &amp; Lists</h3>
+      <ul>
+        <li data-out hidden><a href="./login.html" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1"><svg class="w-5 h-5 text-primary group-hover:text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/></svg>Login</a></li>
+        <li data-in hidden><button type="button" data-logout class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1 w-full cursor-pointer text-left"><svg class="w-5 h-5 text-primary group-hover:text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>Logout</button></li>
+      </ul>
+    </section>
+    <section>
+      <h3 class="p-3 border-b-2 border-border">Your Account</h3>
+      <ul>
+        <li><a href="./account.html" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1"><svg class="w-5 h-5 text-primary group-hover:text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Your Account</a></li>
+        <li><button type="button" data-source-open class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1 w-full cursor-pointer text-left"><svg class="w-5 h-5 text-primary group-hover:text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>View Source</button></li>
+      </ul>
+    </section>
+  </div>
+  <div id="overlay" class="hidden fixed inset-0 bg-black/20 z-55"></div>
+  <main class="flex flex-col flex-1">
+
+<ul class="bg-white px-4 py-1 text-sm flex gap-4 items-center"><li><a href="./index.html" class="text-secondary">Home</a></li><li class="text-text-secondary text-xs">&gt;</li><li><span>Your Account</span></li></ul>
+    <div class="p-4 md:p-6 lg:p-8 space-y-4 flex-1">
+      <h1>Your Account</h1>
+      <div class="grid-3">
+        <section class="card space-y-1">
+          <h3>Profile</h3>
+          <p><span class="font-medium">Name:</span> <span id="acc-name"></span></p>
+          <p><span class="font-medium">Username:</span> <span id="acc-username"></span></p>
+          <p><span class="font-medium">Email:</span> <span id="acc-email"></span></p>
+        </section>
+        <section class="card space-y-1">
+          <h3>Shopping</h3>
+          <p>Review your cart or browse the current offers.</p>
+          <a href="./cart.html" class="link">Shopping cart</a>
+          <a href="./offers.html" class="link">Offers</a>
+        </section>
+        <section class="card space-y-1">
+          <h3>Developer</h3>
+          <p>Inspect the backend source behind this shop.</p>
+          <button type="button" data-source-open class="link w-fit">View Source</button>
+        </section>
+      </div>
+      <section class="space-y-2">
+        <h2>Your Orders</h2>
+        <div id="orders-empty" class="hidden card"><p>You have not placed any orders yet.</p></div>
+        <div class="card overflow-auto hidden" id="orders-wrap">
+          <table class="w-full text-sm">
+            <thead><tr class="text-left text-text-secondary border-b border-border"><th class="py-2">Order</th><th class="py-2">Date</th><th class="py-2">Total</th><th class="py-2">Status</th><th class="py-2"></th></tr></thead>
+            <tbody id="orders"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+    <template id="order-row">
+      <tr class="border-b border-border">
+        <td class="py-3 row-id"></td>
+        <td class="py-3 row-date"></td>
+        <td class="py-3 row-total"></td>
+        <td class="py-3"><span class="row-status inline-block px-2 py-0.5 text-xs rounded bg-green-100 text-green-700"></span></td>
+        <td class="py-3 text-right"><a class="link row-link">View</a></td>
+      </tr>
+    </template>
+  </main>
+
+  
+  <section class="p-4 md:p-6 lg:p-8 space-y-4 bg-surface">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 justify-center">
+      <section class="flex text-center justify-center"><div class="w-fit"><h3 class="text-white">Get to Know Us</h3><ul><li><a href="#" class="text-[#b5c0d1] hover:underline">About Shoply</a></li><li><a href="#" class="text-[#b5c0d1] hover:underline">Careers</a></li><li><a href="#" class="text-[#b5c0d1] hover:underline">Contact Us</a></li></ul></div></section>
+      <section class="flex text-center justify-center"><div class="w-fit"><h3 class="text-white">Customer Service</h3><ul><li><a href="#" class="text-[#b5c0d1] hover:underline">Help Center</a></li><li><a href="#" class="text-[#b5c0d1] hover:underline">Shipping</a></li><li><a href="#" class="text-[#b5c0d1] hover:underline">Returns</a></li></ul></div></section>
+      <section class="flex text-center justify-center"><div class="w-fit"><h3 class="text-white">Shop</h3><ul><li><a href="./products.html?category=electronics" class="text-[#b5c0d1] hover:underline">Electronics</a></li><li><a href="./products.html?category=computers-accessories" class="text-[#b5c0d1] hover:underline">Computers &amp; Accessories</a></li><li><a href="./offers.html" class="text-[#b5c0d1] hover:underline">Offers</a></li></ul></div></section>
+      <section class="flex text-center justify-center"><div class="w-fit"><h3 class="text-white">Account</h3><ul><li><a href="./account.html" class="text-[#b5c0d1] hover:underline">Your Account</a></li><li><a href="./cart.html" class="text-[#b5c0d1] hover:underline">Your Cart</a></li><li><a href="./offers.html" class="text-[#b5c0d1] hover:underline">Current Offers</a></li></ul></div></section>
+    </div>
+    <hr class="border-gray-500 my-4">
+  </section>
+  <footer class="bg-surface p-4 min-h-37.5">
+    <h1 class="text-white text-center">Shoply</h1>
+    <ul class="flex flex-col md:flex-row items-center justify-center md:space-x-4 my-4">
+      <li><a href="#" class="text-white hover:underline">Conditions of Use</a></li>
+      <li><a href="#" class="text-white hover:underline">Privacy Notice</a></li>
+      <li><a href="#" class="text-white hover:underline">Help</a></li>
+      <li><a href="#" class="text-white hover:underline">About Us</a></li>
+    </ul>
+    <p class="text-[#b5c0d1] text-center">&copy; 2026 Shoply.com, Inc. or its affiliates</p>
+    <p class="text-[#b5c0d1] text-center text-xs mt-1">Training lab environment. No real orders are processed.</p>
+  </footer>
+
+  <div id="flag-modal" class="hidden fixed inset-0 z-70 items-center justify-center bg-black/40 p-4">
+    <div class="bg-white rounded p-6 w-full max-w-md space-y-3">
+      <h2 class="text-xl">Submit Flag</h2>
+      <p>Paste the flag you found.</p>
+      <form id="flag-form" class="space-y-2">
+        <input id="flag-input" autocomplete="off" placeholder="FLAG{...}" required>
+        <button type="submit" class="btn btn-secondary">Check</button>
+      </form>
+      <button type="button" data-modal-close class="btn">Close</button>
+    </div>
+  </div>
+  <div id="result-modal" class="hidden fixed inset-0 z-70 items-center justify-center bg-black/40 p-4">
+    <div class="bg-white rounded p-6 w-full max-w-md space-y-3">
+      <h2 id="result-title" class="text-xl"></h2>
+      <p id="result-text"></p>
+      <code id="result-flag" class="hidden block bg-background p-2 text-xs text-primary break-all"></code>
+      <button type="button" data-modal-close class="btn">Close</button>
+    </div>
+  </div>
+
+  <div id="source-modal" class="hidden fixed inset-0 z-70 items-center justify-center bg-black/40 p-4">
+    <div class="bg-white rounded p-4 w-full max-w-4xl max-h-[90vh] flex flex-col gap-3">
+      <div class="flex items-center justify-between gap-2">
+        <h2 class="text-xl">Backend source</h2>
+        <button type="button" data-source-close class="btn w-fit px-3">Close</button>
+      </div>
+      <p>The server code behind this shop. Read it and find the flaw.</p>
+      <div id="source-tabs" class="flex flex-wrap gap-2"></div>
+      <div class="flex-1 overflow-auto border border-border bg-background text-xs font-mono">
+        <div class="flex min-w-max">
+          <pre id="source-gutter" class="p-3 text-right text-gray-400 select-none"></pre>
+          <pre id="source-code" class="p-3 text-primary"></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="./js/common.js"></script>
+  <script src="./js/source.js"></script>
+  <script src="./js/account.js"></script>
+</body>
+</html>

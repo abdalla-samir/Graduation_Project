@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="AwarexCouponLab.Tests/AwarexCouponLab.Tests.csproj" />
+  <Project Path="AwarexCouponlab/AwarexCouponlab.csproj" />
+</Solution>

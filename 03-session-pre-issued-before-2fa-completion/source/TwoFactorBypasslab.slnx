@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="TwoFactorBypasslab.ApiService/TwoFactorBypasslab.ApiService.csproj" />
+  <Project Path="TwoFactorBypasslab.AppHost/TwoFactorBypasslab.AppHost.csproj" />
+  <Project Path="TwoFactorBypasslab.ServiceDefaults/TwoFactorBypasslab.ServiceDefaults.csproj" />
+</Solution>

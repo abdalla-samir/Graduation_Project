@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" class="h-full antialiased">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign In · Shoply</title>
+<link rel="stylesheet" href="./src/output.css">
+</head>
+<body class="min-h-full flex flex-col">
+  <main class="min-h-screen flex-1 flex flex-col justify-center items-center gap-4 p-2">
+    <a href="./index.html" class="flex items-center justify-center gap-1 text-primary"><svg class="w-12 h-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span class="text-[30px] font-bold">Shoply</span></a>
+    <div class="bg-white shadow-sm p-6 space-y-2 rounded w-full max-w-md">
+      <div>
+        <h2>Sign In</h2>
+        <p>Sign in to your Shoply account to continue shopping.</p>
+      </div>
+      <form id="login-form" class="space-y-2">
+        <label>
+          <span>Username</span>
+          <input id="username" name="username" type="text" placeholder="your username" autocomplete="off" required>
+        </label>
+        <label>
+          <span>Password</span>
+          <input id="password" name="password" type="password" placeholder="*********" autocomplete="off" required>
+        </label>
+        <p id="msg" class="hidden"></p>
+        <button type="submit" class="btn btn-primary">Sign In</button>
+      </form>
+      <p>Demo account: <code>player</code> / <code>Player123!</code> &middot; <a href="./mail.html" class="link">Demo mailbox</a></p>
+    </div>
+
+    <button type="button" data-source-open class="link">View backend source</button>
+  </main>
+
+  <footer class="bg-surface p-4 min-h-37.5">
+    <h1 class="text-white text-center">Shoply</h1>
+    <ul class="flex flex-col md:flex-row items-center justify-center md:space-x-4 my-4">
+      <li><a href="#" class="text-white hover:underline">Conditions of Use</a></li>
+      <li><a href="#" class="text-white hover:underline">Privacy Notice</a></li>
+      <li><a href="#" class="text-white hover:underline">Help</a></li>
+      <li><a href="#" class="text-white hover:underline">About Us</a></li>
+    </ul>
+    <p class="text-[#b5c0d1] text-center">&copy; 2026 Shoply.com, Inc. or its affiliates</p>
+    <p class="text-[#b5c0d1] text-center text-xs mt-1">Training lab environment. No real orders are processed.</p>
+  </footer>
+  <div id="source-modal" class="hidden fixed inset-0 z-70 items-center justify-center bg-black/40 p-4">
+    <div class="bg-white rounded p-4 w-full max-w-4xl max-h-[90vh] flex flex-col gap-3">
+      <div class="flex items-center justify-between gap-2">
+        <h2 class="text-xl">Backend source</h2>
+        <button type="button" data-source-close class="btn w-fit px-3">Close</button>
+      </div>
+      <p>The server code behind this shop. Read it and find the flaw.</p>
+      <div id="source-tabs" class="flex flex-wrap gap-2"></div>
+      <div class="flex-1 overflow-auto border border-border bg-background text-xs font-mono">
+        <div class="flex min-w-max">
+          <pre id="source-gutter" class="p-3 text-right text-gray-400 select-none"></pre>
+          <pre id="source-code" class="p-3 text-primary"></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="./js/common.js"></script>
+  <script src="./js/source.js"></script>
+  <script>
+    var form = document.getElementById("login-form");
+    var msg = document.getElementById("msg");
+
+    form.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      msg.classList.add("hidden");
+
+      var r = await postForm("/auth/login", {
+        username: document.getElementById("username").value.trim(),
+        password: document.getElementById("password").value
+      });
+
+      if (r.ok) {
+        location.href = "./verify.html";
+        return;
+      }
+
+      showMsg(msg, errorText(r, "Sign in failed."), "error");
+      msg.classList.remove("hidden");
+    });
+  </script>
+</body>
+</html>

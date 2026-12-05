@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en" class="h-full antialiased">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thread · Awarex University</title>
+<link rel="stylesheet" href="./src/output.css">
+<link rel="icon" href="./img/favicon.svg">
+</head>
+<body class="min-h-full bg-background">
+  <div class="flex min-h-screen">
+    <aside id="sidebar" data-panel data-closed="-translate-x-full" data-opened="translate-x-0" class="fixed lg:sticky top-0 left-0 z-60 h-screen w-64 shrink-0 bg-surface text-white flex flex-col gap-6 p-4 transition-transform duration-300 -translate-x-full lg:translate-x-0">
+      <div class="flex items-center justify-between">
+        <a href="./index.html" class="flex items-center gap-2 text-white"><svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="m8.5 11.5 3.5-2 3.5 2-3.5 2z"/><path d="M10 13v2.2c1.2.8 2.8.8 4 0V13"/></svg><span class="leading-tight font-bold">Awarex<br>University</span></a>
+        <button type="button" data-menu-close class="lg:hidden cursor-pointer text-white" aria-label="Close menu"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      </div>
+      <nav class="flex-1">
+        <ul class="space-y-1">
+          <li><a href="./dashboard.html" class="flex items-center gap-3 rounded px-3 py-2.5 text-sm transition text-white/75 hover:bg-white/10 hover:text-white"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>Dashboard</a></li>
+          <li><a href="./forum.html" class="flex items-center gap-3 rounded px-3 py-2.5 text-sm transition bg-secondary text-white"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Community Forum</a></li>
+          <li><a href="./profile.html" class="flex items-center gap-3 rounded px-3 py-2.5 text-sm transition text-white/75 hover:bg-white/10 hover:text-white"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>My Profile</a></li>
+          <li><a href="./settings-email.html" class="flex items-center gap-3 rounded px-3 py-2.5 text-sm transition text-white/75 hover:bg-white/10 hover:text-white"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>Email Settings</a></li>
+          <li><a href="./progress.html" class="flex items-center gap-3 rounded px-3 py-2.5 text-sm transition text-white/75 hover:bg-white/10 hover:text-white"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></svg>Challenge Progress</a></li>
+          <li><a href="./lab-vault.html" class="flex items-center gap-3 rounded px-3 py-2.5 text-sm transition text-white/75 hover:bg-white/10 hover:text-white"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Lab Vault</a></li>
+          <li data-admin hidden><a href="./admin-reports.html" class="flex items-center gap-3 rounded px-3 py-2.5 text-sm transition text-white/75 hover:bg-white/10 hover:text-white"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/></svg>Admin Reports</a></li>
+        </ul>
+      </nav>
+      <button type="button" data-logout class="flex items-center gap-3 rounded px-3 py-2.5 text-sm text-white/75 hover:bg-white/10 hover:text-white transition cursor-pointer text-left"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>Logout</button>
+    </aside>
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="bg-surface h-16 px-4 flex items-center gap-3 sticky top-0 z-50 border-b border-white/10">
+        <button type="button" data-menu-open="sidebar" class="lg:hidden cursor-pointer text-white" aria-label="Open menu"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+        <form action="./forum.html" method="get" class="flex-1 max-w-xl relative">
+          <span class="absolute left-3 top-1/2 -translate-y-1/2 text-white/60"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span>
+          <input name="search" type="search" placeholder="Search the community..." autocomplete="off" class="pl-9 bg-white/10 border-white/10 text-white placeholder:text-white/50 rounded">
+        </form>
+        <div class="flex-1 hidden md:block"></div>
+        <button type="button" data-source-open class="hidden sm:block text-white text-xs border border-white/40 rounded px-2 py-1 cursor-pointer hover:bg-white/10 transition whitespace-nowrap">View Source</button>
+        <button type="button" data-flag-open data-in hidden class="hidden sm:block text-white text-xs border border-white/40 rounded px-2 py-1 cursor-pointer hover:bg-white/10 transition whitespace-nowrap">Submit Flag</button>
+        <button type="button" class="relative text-white cursor-pointer" aria-label="Notifications"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-danger"></span></button>
+        <div class="flex items-center gap-2">
+          <span data-initial class="w-9 h-9 rounded-full bg-secondary text-white flex items-center justify-center text-sm font-bold">?</span>
+          <span data-user-name class="hidden md:block text-white text-sm capitalize"></span>
+        </div>
+      </header>
+      <div id="banner" class="hidden bg-white border-b-2 border-secondary p-3 text-center font-medium text-primary">Correct! Challenge solved.</div>
+      <div data-pending-banner hidden class="bg-white border-b border-cta p-3 text-center text-sm text-primary">Your email address is not verified yet. <a href="./settings-email.html" class="link">Review email settings</a></div>
+      <div class="flex-1 p-4 md:p-6 space-y-4">
+        <div class="flex items-center gap-2 text-sm text-text-secondary"><a href="./forum.html" class="link">Community Forum</a><span>/</span><span>Thread</span></div>
+        <p id="loading" class="text-sm text-text-secondary">Loading thread...</p>
+        <article id="thread-card" hidden class="bg-white rounded p-4 shadow-sm space-y-3">
+          <div class="flex items-start justify-between gap-4 flex-wrap">
+            <h1 id="title"></h1>
+            <span class="inline-block px-2 py-0.5 text-xs rounded bg-blue-100 text-secondary">Discussion</span>
+          </div>
+          <p id="meta" class="text-xs"></p>
+          <p id="content" class="whitespace-pre-line text-sm text-text-secondary"></p>
+          <a id="author-link" href="#" class="link inline-flex items-center gap-1">View author profile <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          <hr class="border-border">
+          <div class="space-y-2">
+            <h3>Report this thread</h3>
+            <p>If this thread breaks the community guidelines, send it to the moderators for review.</p>
+            <button id="report-btn" type="button" class="btn btn-secondary w-fit px-4">Report Thread</button>
+            <p id="report-msg" class="text-sm"></p>
+          </div>
+        </article>
+        <div id="missing" hidden class="bg-white rounded p-4 shadow-sm"><p>This thread could not be found. <a href="./forum.html" class="link">Back to the forum</a></p></div>
+      </div>
+    </div>
+  </div>
+  <div id="overlay" class="hidden fixed inset-0 bg-black/40 z-55"></div>
+
+  <div id="flag-modal" class="hidden fixed inset-0 z-70 items-center justify-center bg-black/40 p-4">
+    <div class="bg-white rounded p-6 w-full max-w-md space-y-3">
+      <h2 class="text-xl">Submit Flag</h2>
+      <p>Paste the flag you found.</p>
+      <form id="flag-form" class="space-y-2">
+        <input id="flag-input" autocomplete="off" placeholder="LAB{...}" required>
+        <button type="submit" class="btn btn-secondary">Check</button>
+      </form>
+      <button type="button" data-modal-close class="btn">Close</button>
+    </div>
+  </div>
+  <div id="result-modal" class="hidden fixed inset-0 z-70 items-center justify-center bg-black/40 p-4">
+    <div class="bg-white rounded p-6 w-full max-w-md space-y-3">
+      <h2 id="result-title" class="text-xl"></h2>
+      <p id="result-text"></p>
+      <code id="result-flag" class="hidden block bg-background p-2 text-xs text-primary break-all"></code>
+      <button type="button" data-modal-close class="btn">Close</button>
+    </div>
+  </div>
+  <div id="source-modal" class="hidden fixed inset-0 z-70 items-center justify-center bg-black/40 p-4">
+    <div class="bg-white rounded p-4 w-full max-w-4xl max-h-[90vh] flex flex-col gap-3">
+      <div class="flex items-center justify-between gap-2">
+        <h2 class="text-xl">Backend source</h2>
+        <button type="button" data-source-close class="btn w-fit px-3">Close</button>
+      </div>
+      <p>The server code behind this portal. Read it and find the flaw.</p>
+      <div id="source-tabs" class="flex flex-wrap gap-2"></div>
+      <div class="flex-1 overflow-auto border border-border bg-background text-xs font-mono">
+        <div class="flex min-w-max">
+          <pre id="source-gutter" class="p-3 text-right text-gray-400 select-none"></pre>
+          <pre id="source-code" class="p-3 text-primary"></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="./js/common.js"></script>
+  <script src="./js/source.js"></script>
+  <script src="./js/portal.js"></script>
+  <script>
+    var threadId = new URLSearchParams(location.search).get("id");
+
+    portalInit().then(async function (me) {
+      if (!me) return;
+      if (!threadId) { document.getElementById("loading").hidden = true; document.getElementById("missing").hidden = false; return; }
+
+      var r = await request("/api/forum/threads/" + encodeURIComponent(threadId));
+      document.getElementById("loading").hidden = true;
+      if (!r.ok) { document.getElementById("missing").hidden = false; return; }
+
+      var t = r.data;
+      document.getElementById("title").textContent = t.title;
+      document.getElementById("content").textContent = t.content;
+      document.getElementById("meta").textContent = "Posted by " + t.username + " on " + new Date(t.createdAt).toLocaleString();
+      document.getElementById("author-link").href = "./profile.html?uid=" + t.userId;
+      document.getElementById("thread-card").hidden = false;
+
+      document.getElementById("report-btn").addEventListener("click", async function () {
+        var msg = document.getElementById("report-msg");
+        showMsg(msg, "Submitting report...", "warn");
+        var res = await postJson("/api/forum/reports", { threadId: Number(threadId) });
+        if (res.ok) showMsg(msg, res.data.message, "ok");
+        else showMsg(msg, errorText(res, "Could not submit the report."), "error");
+      });
+    });
+  </script>
+</body>
+</html>

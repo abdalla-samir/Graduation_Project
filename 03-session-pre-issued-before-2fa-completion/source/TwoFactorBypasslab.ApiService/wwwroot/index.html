@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en" class="h-full antialiased">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shoply</title>
+<link rel="stylesheet" href="./src/output.css">
+</head>
+<body class="min-h-full flex flex-col">
+
+  <header class="bg-surface p-4 flex justify-between items-center gap-6 relative h-17.5">
+    <button type="button" data-menu-open="mobile-sidebar" class="block md:hidden cursor-pointer text-white" aria-label="Open menu"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <a href="./index.html" class="text-white text-2xl font-bold">Shoply</a>
+    <form action="./products.html" method="get" class="flex-1 flex text-primary">
+      <select name="category" class="bg-white text-xs outline-none cursor-pointer hidden md:block">
+        <option value="all">All Categories</option>
+        <option value="electronics">Electronics</option>
+        <option value="computers-accessories">Computers &amp; Accessories</option>
+        <option value="mobiles-tablets">Mobiles &amp; Tablets</option>
+        <option value="fashion">Fashion</option>
+        <option value="home-living">Home &amp; Living</option>
+        <option value="beauty">Beauty &amp; Personal Care</option>
+        <option value="sports">Sports &amp; Outdoors</option>
+        <option value="gaming">Gaming</option>
+        <option value="toys-kids">Toys &amp; Kids</option>
+      </select>
+      <div class="md:flex flex-1 hidden">
+        <input name="search" type="search" placeholder="Search Shoply" class="bg-white text-text-secondary">
+        <button type="submit" class="btn btn-secondary rounded-none px-3 w-fit" aria-label="Search"><svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></button>
+      </div>
+    </form>
+    <div>
+      <button type="button" data-menu-open="account-menu" class="md:flex flex-col items-start hidden text-white text-xs cursor-pointer">
+        <span>Hello, <span data-user-name class="capitalize">Sign in</span></span>
+        <span class="flex items-center font-bold">Accounts &amp; Lists<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+      </button>
+    <div id="account-menu" data-panel data-closed="-translate-y-full" data-opened="translate-y-0" class="bg-white absolute top-0 left-0 w-full z-60 transition ease-out duration-300 -translate-y-full">
+      <section>
+        <div class="p-3 border-y-2 border-border flex items-center justify-between">
+          <h3>Accounts &amp; Lists</h3>
+          <button type="button" data-menu-close class="cursor-pointer" aria-label="Close"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+        </div>
+        <ul><li data-out hidden><a href="./login.html" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1"><svg class="w-5 h-5 text-primary group-hover:text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/></svg>Login</a></li><li data-in hidden><button type="button" data-logout class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1 w-full cursor-pointer text-left"><svg class="w-5 h-5 text-primary group-hover:text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>Logout</button></li></ul>
+      </section>
+      <section><h3 class="p-3 border-b-2 border-border">Your Account</h3><ul><li><a href="./account.html" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1"><svg class="w-5 h-5 text-primary group-hover:text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Your Account</a></li><li><a href="./security.html" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1"><svg class="w-5 h-5 text-primary group-hover:text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Login &amp; Security</a></li><li><a href="#" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1"><svg class="w-5 h-5 text-primary group-hover:text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 8-9-5-9 5v8l9 5 9-5z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/></svg>Orders</a></li><li><button type="button" data-source-open class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1 w-full cursor-pointer text-left"><svg class="w-5 h-5 text-primary group-hover:text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>View Source</button></li></ul></section>
+    </div>
+    </div>
+    <button type="button" data-source-open class="hidden md:block text-white text-xs border border-white/60 rounded px-2 py-1 cursor-pointer hover:bg-white/10 transition">View Source</button>
+    <button type="button" data-flag-open data-in hidden class="hidden md:block text-white text-xs border border-white/60 rounded px-2 py-1 cursor-pointer hover:bg-white/10 transition">Submit Flag</button>
+    <a href="#" class="text-white flex items-center text-sm font-bold gap-1">
+      <span class="relative">
+        <span class="absolute left-1/2 -translate-x-1/2 bottom-full translate-y-1 text-xs">0</span>
+        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>
+      </span>
+      <span>Cart</span>
+    </a>
+  </header>
+  <nav class="bg-primary text-sm px-4 py-2 relative md:flex gap-4 text-white hidden overflow-auto">
+    <button type="button" data-menu-open="all-menu" class="flex gap-2 items-center cursor-pointer"><svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>All</button>
+    <ul class="flex flex-1 gap-4">
+      <li><a href="./products.html?category=electronics" class="p-1 text-white rounded-full whitespace-nowrap">Electronics</a></li>
+      <li><a href="./products.html?category=computers-accessories" class="p-1 text-white rounded-full whitespace-nowrap">Computers &amp; Accessories</a></li>
+      <li><a href="./products.html?category=mobiles-tablets" class="p-1 text-white rounded-full whitespace-nowrap">Mobiles &amp; Tablets</a></li>
+      <li><a href="./products.html?category=fashion" class="p-1 text-white rounded-full whitespace-nowrap">Fashion</a></li>
+      <li><a href="./products.html?category=home-living" class="p-1 text-white rounded-full whitespace-nowrap">Home &amp; Living</a></li>
+      <li><a href="./products.html?category=beauty" class="p-1 text-white rounded-full whitespace-nowrap">Beauty &amp; Personal Care</a></li>
+      <li><a href="./products.html?category=sports" class="p-1 text-white rounded-full whitespace-nowrap">Sports &amp; Outdoors</a></li>
+      <li><a href="./products.html?category=gaming" class="p-1 text-white rounded-full whitespace-nowrap">Gaming</a></li>
+      <li><a href="./products.html?category=toys-kids" class="p-1 text-white rounded-full whitespace-nowrap">Toys &amp; Kids</a></li>
+    </ul>
+  </nav>
+  <div id="banner" class="hidden bg-white border-b-2 border-secondary p-3 text-center font-medium text-primary">Correct! Challenge solved.</div>
+  
+  <div id="mobile-sidebar" data-panel data-closed="-translate-x-full" data-opened="translate-x-0" class="md:hidden w-70 bg-white fixed h-screen overflow-auto inset-0 z-60 transition-transform duration-300 -translate-x-full">
+    <div class="p-3 flex items-center justify-between">
+      <div class="flex items-center justify-center gap-1 text-primary"><svg class="w-10 h-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span class="text-[30px] font-bold">Shoply</span></div>
+      <button type="button" data-menu-close class="cursor-pointer" aria-label="Close"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    </div>
+    <section>
+      <h3 class="p-3 border-b-2 border-border">Accounts &amp; Lists</h3>
+      <ul><li data-out hidden><a href="./login.html" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1"><svg class="w-5 h-5 text-primary group-hover:text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5"/><path d="M15 12H3"/></svg>Login</a></li><li data-in hidden><button type="button" data-logout class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1 w-full cursor-pointer text-left"><svg class="w-5 h-5 text-primary group-hover:text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>Logout</button></li></ul>
+    </section>
+    <section><h3 class="p-3 border-b-2 border-border">Your Account</h3><ul><li><a href="./account.html" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1"><svg class="w-5 h-5 text-primary group-hover:text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Your Account</a></li><li><a href="./security.html" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1"><svg class="w-5 h-5 text-primary group-hover:text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Login &amp; Security</a></li><li><a href="#" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1"><svg class="w-5 h-5 text-primary group-hover:text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 8-9-5-9 5v8l9 5 9-5z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/></svg>Orders</a></li><li><button type="button" data-source-open class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1 w-full cursor-pointer text-left"><svg class="w-5 h-5 text-primary group-hover:text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>View Source</button></li></ul></section>
+    <section><h3 class="p-3 border-b-2 border-border">Browse Categories</h3><ul><li><a href="./products.html?category=electronics" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1"><svg class="w-5 h-5 text-primary group-hover:text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Electronics</a></li><li><a href="./products.html?category=computers-accessories" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1"><svg class="w-5 h-5 text-primary group-hover:text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.3 2.6a.5.5 0 0 1-.4.7H3.1a.5.5 0 0 1-.4-.7L4 16"/></svg>Computers &amp; Accessories</a></li><li><a href="./products.html?category=mobiles-tablets" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1"><svg class="w-5 h-5 text-primary group-hover:text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>Mobiles &amp; Tablets</a></li><li><a href="./products.html?category=fashion" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1"><svg class="w-5 h-5 text-primary group-hover:text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1"/></svg>Fashion</a></li><li><a href="./products.html?category=home-living" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1"><svg class="w-5 h-5 text-primary group-hover:text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>Home &amp; Living</a></li><li><a href="./products.html?category=beauty" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1"><svg class="w-5 h-5 text-primary group-hover:text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg>Beauty &amp; Personal Care</a></li><li><a href="./products.html?category=sports" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1"><svg class="w-5 h-5 text-primary group-hover:text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>Sports &amp; Outdoors</a></li><li><a href="./products.html?category=gaming" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1"><svg class="w-5 h-5 text-primary group-hover:text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="5"/><path d="M6 12h4M8 10v4M15 13h.01M18 11h.01"/></svg>Gaming</a></li><li><a href="./products.html?category=toys-kids" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1"><svg class="w-5 h-5 text-primary group-hover:text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>Toys &amp; Kids</a></li></ul></section>
+  </div>
+  <div id="all-menu" data-panel data-closed="-translate-x-full" data-opened="translate-x-0" class="bg-white text-primary fixed top-0 left-0 h-full overflow-auto z-60 transition-transform duration-300 p-4 -translate-x-full">
+    <button type="button" data-menu-close class="text-black cursor-pointer" aria-label="Close"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <section>
+      <div class="p-3 border-b-2 flex gap-1 items-center"><svg class="w-6 h-6 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg><h3>Electronics</h3></div>
+      <ul><li><a href="./products.html?category=electronics&subcategory=headphones-earbuds" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1">Headphones &amp; Earbuds</a></li><li><a href="./products.html?category=electronics&subcategory=cameras-photography" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1">Cameras &amp; Photography</a></li><li><a href="./products.html?category=electronics&subcategory=televisions" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1">Televisions</a></li><li><a href="./products.html?category=electronics&subcategory=audio-home-theater" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1">Audio &amp; Home Theater</a></li><li><a href="./products.html?category=electronics&subcategory=wearable-technology" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1">Wearable Technology</a></li><li><a href="./products.html?category=electronics&subcategory=smart-home" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1">Smart Home</a></li><li><a href="./products.html?category=electronics&subcategory=electronics-accessories" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1">Accessories</a></li></ul>
+    </section>
+    <section>
+      <div class="p-3 border-b-2 flex gap-1 items-center"><svg class="w-6 h-6 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.3 2.6a.5.5 0 0 1-.4.7H3.1a.5.5 0 0 1-.4-.7L4 16"/></svg><h3>Computers &amp; Accessories</h3></div>
+      <ul><li><a href="./products.html?category=computers-accessories&subcategory=laptops" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1">Laptops</a></li><li><a href="./products.html?category=computers-accessories&subcategory=desktop-computers" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1">Desktop Computers</a></li><li><a href="./products.html?category=computers-accessories&subcategory=monitors" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1">Monitors</a></li><li><a href="./products.html?category=computers-accessories&subcategory=keyboards" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1">Keyboards</a></li><li><a href="./products.html?category=computers-accessories&subcategory=mice" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1">Mice</a></li><li><a href="./products.html?category=computers-accessories&subcategory=computer-components" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1">Computer Components</a></li><li><a href="./products.html?category=computers-accessories&subcategory=storage" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1">Storage</a></li><li><a href="./products.html?category=computers-accessories&subcategory=printers-scanners" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1">Printers &amp; Scanners</a></li><li><a href="./products.html?category=computers-accessories&subcategory=computer-accessories" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1">Computer Accessories</a></li></ul>
+    </section>
+    <section>
+      <div class="p-3 border-b-2 flex gap-1 items-center"><svg class="w-6 h-6 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg><h3>Mobiles &amp; Tablets</h3></div>
+      <ul><li><a href="./products.html?category=mobiles-tablets&subcategory=smartphones" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1">Smartphones</a></li><li><a href="./products.html?category=mobiles-tablets&subcategory=tablets" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1">Tablets</a></li><li><a href="./products.html?category=mobiles-tablets&subcategory=mobile-cases" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1">Mobile Cases</a></li><li><a href="./products.html?category=mobiles-tablets&subcategory=chargers-cables" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1">Chargers &amp; Cables</a></li><li><a href="./products.html?category=mobiles-tablets&subcategory=power-banks" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1">Power Banks</a></li><li><a href="./products.html?category=mobiles-tablets&subcategory=screen-protectors" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1">Screen Protectors</a></li><li><a href="./products.html?category=mobiles-tablets&subcategory=mobile-accessories" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1">Mobile Accessories</a></li></ul>
+    </section>
+    <section>
+      <div class="p-3 border-b-2 flex gap-1 items-center"><svg class="w-6 h-6 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1"/></svg><h3>Fashion</h3></div>
+      <ul><li><a href="./products.html?category=fashion&subcategory=mens-clothing" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1">Men's Clothing</a></li><li><a href="./products.html?category=fashion&subcategory=womens-clothing" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1">Women's Clothing</a></li><li><a href="./products.html?category=fashion&subcategory=kids-clothing" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1">Kids' Clothing</a></li><li><a href="./products.html?category=fashion&subcategory=shoes" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1">Shoes</a></li><li><a href="./products.html?category=fashion&subcategory=bags" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1">Bags</a></li><li><a href="./products.html?category=fashion&subcategory=watches" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1">Watches</a></li><li><a href="./products.html?category=fashion&subcategory=jewelry" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1">Jewelry</a></li><li><a href="./products.html?category=fashion&subcategory=fashion-accessories" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1">Accessories</a></li></ul>
+    </section>
+    <section>
+      <div class="p-3 border-b-2 flex gap-1 items-center"><svg class="w-6 h-6 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg><h3>Home &amp; Living</h3></div>
+      <ul><li><a href="./products.html?category=home-living&subcategory=furniture" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1">Furniture</a></li><li><a href="./products.html?category=home-living&subcategory=home-decor" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1">Home Decor</a></li><li><a href="./products.html?category=home-living&subcategory=kitchen-dining" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1">Kitchen &amp; Dining</a></li><li><a href="./products.html?category=home-living&subcategory=bedding" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1">Bedding</a></li><li><a href="./products.html?category=home-living&subcategory=bath" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1">Bath</a></li><li><a href="./products.html?category=home-living&subcategory=lighting" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1">Lighting</a></li><li><a href="./products.html?category=home-living&subcategory=storage-organization" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1">Storage &amp; Organization</a></li><li><a href="./products.html?category=home-living&subcategory=home-appliances" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1">Home Appliances</a></li></ul>
+    </section>
+    <section>
+      <div class="p-3 border-b-2 flex gap-1 items-center"><svg class="w-6 h-6 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg><h3>Beauty &amp; Personal Care</h3></div>
+      <ul><li><a href="./products.html?category=beauty&subcategory=skincare" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1">Skincare</a></li><li><a href="./products.html?category=beauty&subcategory=makeup" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1">Makeup</a></li><li><a href="./products.html?category=beauty&subcategory=hair-care" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1">Hair Care</a></li><li><a href="./products.html?category=beauty&subcategory=fragrances" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1">Fragrances</a></li><li><a href="./products.html?category=beauty&subcategory=personal-care" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1">Personal Care</a></li><li><a href="./products.html?category=beauty&subcategory=mens-grooming" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1">Men's Grooming</a></li><li><a href="./products.html?category=beauty&subcategory=beauty-tools" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1">Beauty Tools</a></li></ul>
+    </section>
+    <section>
+      <div class="p-3 border-b-2 flex gap-1 items-center"><svg class="w-6 h-6 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg><h3>Sports &amp; Outdoors</h3></div>
+      <ul><li><a href="./products.html?category=sports&subcategory=exercise-fitness" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1">Exercise &amp; Fitness</a></li><li><a href="./products.html?category=sports&subcategory=running" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1">Running</a></li><li><a href="./products.html?category=sports&subcategory=football" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1">Football</a></li><li><a href="./products.html?category=sports&subcategory=basketball" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1">Basketball</a></li><li><a href="./products.html?category=sports&subcategory=cycling" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1">Cycling</a></li><li><a href="./products.html?category=sports&subcategory=camping-hiking" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1">Camping &amp; Hiking</a></li><li><a href="./products.html?category=sports&subcategory=outdoor-recreation" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1">Outdoor Recreation</a></li><li><a href="./products.html?category=sports&subcategory=sports-accessories" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1">Sports Accessories</a></li></ul>
+    </section>
+    <section>
+      <div class="p-3 border-b-2 flex gap-1 items-center"><svg class="w-6 h-6 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="5"/><path d="M6 12h4M8 10v4M15 13h.01M18 11h.01"/></svg><h3>Gaming</h3></div>
+      <ul><li><a href="./products.html?category=gaming&subcategory=gaming-consoles" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1">Gaming Consoles</a></li><li><a href="./products.html?category=gaming&subcategory=video-games" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1">Video Games</a></li><li><a href="./products.html?category=gaming&subcategory=gaming-controllers" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1">Gaming Controllers</a></li><li><a href="./products.html?category=gaming&subcategory=gaming-headsets" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1">Gaming Headsets</a></li><li><a href="./products.html?category=gaming&subcategory=gaming-keyboards-mice" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1">Gaming Keyboards &amp; Mice</a></li><li><a href="./products.html?category=gaming&subcategory=gaming-monitors" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1">Gaming Monitors</a></li><li><a href="./products.html?category=gaming&subcategory=gaming-chairs" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1">Gaming Chairs</a></li><li><a href="./products.html?category=gaming&subcategory=gaming-accessories" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1">Gaming Accessories</a></li></ul>
+    </section>
+    <section>
+      <div class="p-3 border-b-2 flex gap-1 items-center"><svg class="w-6 h-6 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg><h3>Toys &amp; Kids</h3></div>
+      <ul><li><a href="./products.html?category=toys-kids&subcategory=toys" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1">Toys</a></li><li><a href="./products.html?category=toys-kids&subcategory=action-figures" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1">Action Figures</a></li><li><a href="./products.html?category=toys-kids&subcategory=dolls-accessories" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1">Dolls &amp; Accessories</a></li><li><a href="./products.html?category=toys-kids&subcategory=building-construction" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1">Building &amp; Construction</a></li><li><a href="./products.html?category=toys-kids&subcategory=educational-toys" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1">Educational Toys</a></li><li><a href="./products.html?category=toys-kids&subcategory=outdoor-toys" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1">Outdoor Toys</a></li><li><a href="./products.html?category=toys-kids&subcategory=baby-products" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1">Baby Products</a></li><li><a href="./products.html?category=toys-kids&subcategory=kids-accessories" class="group p-3 no-underline hover:bg-secondary hover:text-white transition text-text-secondary flex items-center gap-1">Kids' Accessories</a></li></ul>
+    </section>
+  </div>
+  <div id="overlay" class="hidden fixed inset-0 bg-black/20 z-55"></div>
+  <main class="flex flex-col flex-1">
+    <div class="p-2 space-y-2">
+      <section class="p-4 md:p-6 lg:p-8 space-y-4 flex md:justify-between justify-center gap-4 items-center bg-linear-to-r from-primary to-surface">
+        <div class="flex flex-col md:items-start items-center space-y-4">
+          <span class="inline-block p-1 bg-danger text-xs text-white font-bold">Limited Time</span>
+          <h1 class="text-5xl md:text-left text-center text-white">Massive Tech <br> Sale</h1>
+          <p class="text-white md:text-left text-center">Up to 40% off premium electronics. Upgrade your setup today with deals on top brands.</p>
+          <a href="./products.html" class="btn btn-secondary w-fit border-none flex items-center gap-2">Shop the Sale <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+        <img src="./img/hero.png" alt="" class="hidden md:block w-96 max-w-full h-auto">
+      </section>
+
+      <section class="p-4 md:p-6 lg:p-8 space-y-4 bg-white">
+        <div class="flex md:flex-row flex-col justify-between items-center md:gap-1 gap-4">
+          <div class="flex md:flex-row flex-col items-center md:gap-3 gap-1">
+            <h3>Deals of the Day</h3>
+            <a href="./products.html" class="link text-sm w-fit">See all deals</a>
+          </div>
+          <div id="timer" class="text-danger flex items-center gap-1 font-medium">
+            <div class="flex items-center gap-1"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg><span>Ends in</span></div>
+            <div class="space-x-1">
+              <span data-time class="inline-flex items-center justify-center bg-danger text-white w-8 h-8 rounded">00</span><span>:</span>
+              <span data-time class="inline-flex items-center justify-center bg-danger text-white w-8 h-8 rounded">00</span><span>:</span>
+              <span data-time class="inline-flex items-center justify-center bg-danger text-white w-8 h-8 rounded">00</span>
+            </div>
+          </div>
+        </div>
+        <div class="grid sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-2">
+        <div class="border border-border p-3 space-y-2">
+          <img src="./img/deals/watch.jpg" alt="Pro Smart Watch Series 8" loading="lazy" class="w-full rounded-sm aspect-8/5 object-cover">
+          <div><span class="inline-block p-1 bg-danger text-xs text-white font-bold">Up to 33% off</span></div>
+          <p class="line-clamp-2 min-h-11">Pro Smart Watch Series 8</p>
+          <div class="flex items-center gap-1"><div class="flex"><svg class="w-4 h-4 text-cta" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="w-4 h-4 text-cta" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="w-4 h-4 text-cta" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="w-4 h-4 text-cta" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="w-4 h-4 text-cta" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></div><span class="text-xs text-secondary">1,234</span></div>
+          <div class="flex gap-1"><span class="font-bold">$199.99</span><span class="text-gray-400 line-through">$299.99</span></div>
+          <button type="button" class="btn btn-primary">Add to Cart</button>
+        </div>
+        <div class="border border-border p-3 space-y-2">
+          <img src="./img/deals/headset.jpg" alt="Noise Cancelling Headphones" loading="lazy" class="w-full rounded-sm aspect-8/5 object-cover">
+          <div><span class="inline-block p-1 bg-danger text-xs text-white font-bold">Up to 40% off</span></div>
+          <p class="line-clamp-2 min-h-11">Noise Cancelling Headphones</p>
+          <div class="flex items-center gap-1"><div class="flex"><svg class="w-4 h-4 text-cta" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="w-4 h-4 text-cta" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="w-4 h-4 text-cta" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="w-4 h-4 text-cta" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="w-4 h-4 text-cta" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></div><span class="text-xs text-secondary">8,901</span></div>
+          <div class="flex gap-1"><span class="font-bold">$149.00</span><span class="text-gray-400 line-through">$249.00</span></div>
+          <button type="button" class="btn btn-primary">Add to Cart</button>
+        </div>
+        <div class="border border-border p-3 space-y-2">
+          <img src="./img/deals/vacuum.jpg" alt="Smart Robot Vacuum Cleaner with Mop" loading="lazy" class="w-full rounded-sm aspect-8/5 object-cover">
+          <div><span class="inline-block p-1 bg-danger text-xs text-white font-bold">25% off</span></div>
+          <p class="line-clamp-2 min-h-11">Smart Robot Vacuum Cleaner with Mop</p>
+          <div class="flex items-center gap-1"><div class="flex"><svg class="w-4 h-4 text-cta" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="w-4 h-4 text-cta" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="w-4 h-4 text-cta" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="w-4 h-4 text-cta" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="w-4 h-4 text-cta" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></div><span class="text-xs text-secondary">3,456</span></div>
+          <div class="flex gap-1"><span class="font-bold">$299.99</span><span class="text-gray-400 line-through">$399.99</span></div>
+          <button type="button" class="btn btn-primary">Add to Cart</button>
+        </div>
+        <div class="border border-border p-3 space-y-2">
+          <img src="./img/deals/espresso.jpg" alt="Premium Espresso Machine" loading="lazy" class="w-full rounded-sm aspect-8/5 object-cover">
+          <div><span class="inline-block p-1 bg-danger text-xs text-white font-bold">Up to 50% off</span></div>
+          <p class="line-clamp-2 min-h-11">Premium Espresso Machine</p>
+          <div class="flex items-center gap-1"><div class="flex"><svg class="w-4 h-4 text-cta" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="w-4 h-4 text-cta" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="w-4 h-4 text-cta" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="w-4 h-4 text-cta" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="w-4 h-4 text-cta" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></div><span class="text-xs text-secondary">2,109</span></div>
+          <div class="flex gap-1"><span class="font-bold">$99.00</span><span class="text-gray-400 line-through">$198.00</span></div>
+          <button type="button" class="btn btn-primary">Add to Cart</button>
+        </div>
+        <div class="border border-border p-3 space-y-2">
+          <img src="./img/deals/toothbrush.jpg" alt="Sonic Electric Toothbrush" loading="lazy" class="w-full rounded-sm aspect-8/5 object-cover">
+          <div><span class="inline-block p-1 bg-danger text-xs text-white font-bold">15% off</span></div>
+          <p class="line-clamp-2 min-h-11">Sonic Electric Toothbrush</p>
+          <div class="flex items-center gap-1"><div class="flex"><svg class="w-4 h-4 text-cta" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="w-4 h-4 text-cta" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="w-4 h-4 text-cta" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="w-4 h-4 text-cta" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="w-4 h-4 text-cta" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></div><span class="text-xs text-secondary">5,678</span></div>
+          <div class="flex gap-1"><span class="font-bold">$42.49</span><span class="text-gray-400 line-through">$49.99</span></div>
+          <button type="button" class="btn btn-primary">Add to Cart</button>
+        </div>
+        <div class="border border-border p-3 space-y-2">
+          <img src="./img/deals/water-bottle.jpg" alt="Insulated Water Bottle" loading="lazy" class="w-full rounded-sm aspect-8/5 object-cover">
+          <div><span class="inline-block p-1 bg-danger text-xs text-white font-bold">30% off</span></div>
+          <p class="line-clamp-2 min-h-11">Insulated Water Bottle</p>
+          <div class="flex items-center gap-1"><div class="flex"><svg class="w-4 h-4 text-cta" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="w-4 h-4 text-cta" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="w-4 h-4 text-cta" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="w-4 h-4 text-cta" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg class="w-4 h-4 text-cta" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></div><span class="text-xs text-secondary">21,564</span></div>
+          <div class="flex gap-1"><span class="font-bold">$16.50</span><span class="text-gray-400 line-through">$23.57</span></div>
+          <button type="button" class="btn btn-primary">Add to Cart</button>
+        </div>
+        </div>
+      </section>
+
+      <div class="grid-4">
+      <div class="bg-white p-4 space-y-2 flex flex-col">
+        <h3 class="text-center md:text-left">Shop Deals in Fashion</h3>
+        <div class="grid grid-cols-2 gap-2 flex-1 items-center justify-center">
+          <div class="flex items-center justify-center">
+            <a class="text-center" href="#">
+              <img src="./img/photo/jeans.jpg" alt="Jeans under $50" loading="lazy" class="w-full rounded-sm aspect-8/5 object-cover mb-1">
+              <span class="text-xs font-medium">Jeans under $50</span>
+            </a>
+          </div>
+          <div class="flex items-center justify-center">
+            <a class="text-center" href="#">
+              <img src="./img/photo/tops.jpg" alt="Tops under $25" loading="lazy" class="w-full rounded-sm aspect-8/5 object-cover mb-1">
+              <span class="text-xs font-medium">Tops under $25</span>
+            </a>
+          </div>
+          <div class="flex items-center justify-center">
+            <a class="text-center" href="#">
+              <img src="./img/photo/dresses.jpg" alt="Dresses under $30" loading="lazy" class="w-full rounded-sm aspect-8/5 object-cover mb-1">
+              <span class="text-xs font-medium">Dresses under $30</span>
+            </a>
+          </div>
+          <div class="flex items-center justify-center">
+            <a class="text-center" href="#">
+              <img src="./img/photo/shoes-1.jpg" alt="Shoes under $50" loading="lazy" class="w-full rounded-sm aspect-8/5 object-cover mb-1">
+              <span class="text-xs font-medium">Shoes under $50</span>
+            </a>
+          </div>
+        </div>
+        <a href="#" class="link w-fit mx-auto">See all deals</a>
+      </div>
+      <div class="bg-white p-4 space-y-2 flex flex-col">
+        <h3 class="text-center md:text-left">Electronics</h3>
+        <div class="grid grid-cols-2 gap-2 flex-1 items-center justify-center">
+          <div class="flex items-center justify-center">
+            <a class="text-center" href="#">
+              <img src="./img/photo/laptop.jpg" alt="Laptops" loading="lazy" class="w-full rounded-sm aspect-8/5 object-cover mb-1">
+              <span class="text-xs font-medium">Laptops</span>
+            </a>
+          </div>
+          <div class="flex items-center justify-center">
+            <a class="text-center" href="#">
+              <img src="./img/photo/phones.jpg" alt="Phones" loading="lazy" class="w-full rounded-sm aspect-8/5 object-cover mb-1">
+              <span class="text-xs font-medium">Phones</span>
+            </a>
+          </div>
+          <div class="flex items-center justify-center">
+            <a class="text-center" href="#">
+              <img src="./img/photo/monitor.jpg" alt="Monitors" loading="lazy" class="w-full rounded-sm aspect-8/5 object-cover mb-1">
+              <span class="text-xs font-medium">Monitors</span>
+            </a>
+          </div>
+          <div class="flex items-center justify-center">
+            <a class="text-center" href="#">
+              <img src="./img/photo/electronics-accessories.jpg" alt="Accessories" loading="lazy" class="w-full rounded-sm aspect-8/5 object-cover mb-1">
+              <span class="text-xs font-medium">Accessories</span>
+            </a>
+          </div>
+        </div>
+        <a href="#" class="link w-fit mx-auto">See more</a>
+      </div>
+      <div class="bg-white p-4 space-y-2 flex flex-col">
+        <h3 class="text-center md:text-left">Home &amp; Kitchen Under $30</h3>
+        <div class="grid grid-cols-2 gap-2 flex-1 items-center justify-center">
+          <div class="flex items-center justify-center">
+            <a class="text-center" href="#">
+              <img src="./img/photo/kitchen.jpg" alt="Kitchen" loading="lazy" class="w-full rounded-sm aspect-8/5 object-cover mb-1">
+              <span class="text-xs font-medium">Kitchen</span>
+            </a>
+          </div>
+          <div class="flex items-center justify-center">
+            <a class="text-center" href="#">
+              <img src="./img/photo/home-decor.jpg" alt="Home Decor" loading="lazy" class="w-full rounded-sm aspect-8/5 object-cover mb-1">
+              <span class="text-xs font-medium">Home Decor</span>
+            </a>
+          </div>
+          <div class="flex items-center justify-center">
+            <a class="text-center" href="#">
+              <img src="./img/photo/furniture.jpg" alt="Furniture" loading="lazy" class="w-full rounded-sm aspect-8/5 object-cover mb-1">
+              <span class="text-xs font-medium">Furniture</span>
+            </a>
+          </div>
+          <div class="flex items-center justify-center">
+            <a class="text-center" href="#">
+              <img src="./img/photo/storage.jpg" alt="Storage" loading="lazy" class="w-full rounded-sm aspect-8/5 object-cover mb-1">
+              <span class="text-xs font-medium">Storage</span>
+            </a>
+          </div>
+        </div>
+        <a href="#" class="link w-fit mx-auto">Shop now</a>
+      </div>
+      <div class="bg-white p-4 space-y-2 flex flex-col">
+        <h3 class="text-center md:text-left">Beauty picks</h3>
+        <div class="grid grid-cols-2 gap-2 flex-1 items-center justify-center">
+          <div class="flex items-center justify-center">
+            <a class="text-center" href="#">
+              <img src="./img/photo/skin-care.jpg" alt="Skincare" loading="lazy" class="w-full rounded-sm aspect-8/5 object-cover mb-1">
+              <span class="text-xs font-medium">Skincare</span>
+            </a>
+          </div>
+          <div class="flex items-center justify-center">
+            <a class="text-center" href="#">
+              <img src="./img/photo/makeup.jpg" alt="Makeup" loading="lazy" class="w-full rounded-sm aspect-8/5 object-cover mb-1">
+              <span class="text-xs font-medium">Makeup</span>
+            </a>
+          </div>
+          <div class="flex items-center justify-center">
+            <a class="text-center" href="#">
+              <img src="./img/photo/hair-care.jpg" alt="Hair Care" loading="lazy" class="w-full rounded-sm aspect-8/5 object-cover mb-1">
+              <span class="text-xs font-medium">Hair Care</span>
+            </a>
+          </div>
+          <div class="flex items-center justify-center">
+            <a class="text-center" href="#">
+              <img src="./img/photo/fragrance.jpg" alt="Fragrance" loading="lazy" class="w-full rounded-sm aspect-8/5 object-cover mb-1">
+              <span class="text-xs font-medium">Fragrance</span>
+            </a>
+          </div>
+        </div>
+        <a href="#" class="link w-fit mx-auto">Shop now</a>
+      </div>
+      </div>
+
+      <ul class="flex flex-col md:flex-row bg-white max-md:divide-y md:divide-x divide-border">
+      <li class="flex-1 flex items-center justify-center gap-2 p-4"><svg class="w-5 h-5 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg><span class="font-medium text-primary">Free Delivery</span></li>
+      <li class="flex-1 flex items-center justify-center gap-2 p-4"><svg class="w-5 h-5 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span class="font-medium text-primary">Easy Returns</span></li>
+      <li class="flex-1 flex items-center justify-center gap-2 p-4"><svg class="w-5 h-5 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span class="font-medium text-primary">Secure Payments</span></li>
+      <li class="flex-1 flex items-center justify-center gap-2 p-4"><svg class="w-5 h-5 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg><span class="font-medium text-primary">24/7 Support</span></li>
+      </ul>
+    </div>
+  </main>
+
+  <button type="button" data-top class="bg-primary hover:bg-[#2E3D4F] p-4 cursor-pointer text-white">Back to Top</button>
+  <section class="p-4 md:p-6 lg:p-8 space-y-4 bg-surface">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 justify-center">
+      <section class="flex text-center justify-center">
+        <div class="w-fit">
+          <h3 class="text-white">Get to Know Us</h3>
+          <ul><li><a href="#" class="text-[#b5c0d1] hover:underline">About Shoply</a></li><li><a href="#" class="text-[#b5c0d1] hover:underline">Careers</a></li><li><a href="#" class="text-[#b5c0d1] hover:underline">Contact Us</a></li></ul>
+        </div>
+      </section>
+      <section class="flex text-center justify-center">
+        <div class="w-fit">
+          <h3 class="text-white">Customer Service</h3>
+          <ul><li><a href="#" class="text-[#b5c0d1] hover:underline">Help Center</a></li><li><a href="#" class="text-[#b5c0d1] hover:underline">Shipping</a></li><li><a href="#" class="text-[#b5c0d1] hover:underline">Returns</a></li></ul>
+        </div>
+      </section>
+      <section class="flex text-center justify-center">
+        <div class="w-fit">
+          <h3 class="text-white">Shop</h3>
+          <ul><li><a href="#" class="text-[#b5c0d1] hover:underline">Electronics</a></li><li><a href="#" class="text-[#b5c0d1] hover:underline">Fashion</a></li><li><a href="#" class="text-[#b5c0d1] hover:underline">Home &amp; Kitchen</a></li></ul>
+        </div>
+      </section>
+      <section class="flex text-center justify-center">
+        <div class="w-fit">
+          <h3 class="text-white">Account</h3>
+          <ul><li><a href="./account.html" class="text-[#b5c0d1] hover:underline">Your Account</a></li><li><a href="#" class="text-[#b5c0d1] hover:underline">Your Orders</a></li><li><a href="#" class="text-[#b5c0d1] hover:underline">Wishlist</a></li></ul>
+        </div>
+      </section>
+    </div>
+    <hr class="border-gray-500 my-4">
+  </section>
+
+  <footer class="bg-surface p-4 min-h-37.5">
+    <h1 class="text-white text-center">Shoply</h1>
+    <ul class="flex flex-col md:flex-row items-center justify-center md:space-x-4 my-4">
+      <li><a href="#" class="text-white hover:underline">Conditions of Use</a></li>
+      <li><a href="#" class="text-white hover:underline">Privacy Notice</a></li>
+      <li><a href="#" class="text-white hover:underline">Help</a></li>
+      <li><a href="#" class="text-white hover:underline">About Us</a></li>
+    </ul>
+    <p class="text-[#b5c0d1] text-center">&copy; 2026 Shoply.com, Inc. or its affiliates</p>
+    <p class="text-[#b5c0d1] text-center text-xs mt-1">Training lab environment. No real orders are processed.</p>
+  </footer>
+
+  <div id="flag-modal" class="hidden fixed inset-0 z-70 items-center justify-center bg-black/40 p-4">
+    <div class="bg-white rounded p-6 w-full max-w-md space-y-3">
+      <h2 class="text-xl">Submit Flag</h2>
+      <p>Paste the flag you found.</p>
+      <form id="flag-form" class="space-y-2">
+        <input id="flag-input" autocomplete="off" placeholder="LAB{...}" required>
+        <button type="submit" class="btn btn-secondary">Check</button>
+      </form>
+      <button type="button" data-modal-close class="btn">Close</button>
+    </div>
+  </div>
+  <div id="result-modal" class="hidden fixed inset-0 z-70 items-center justify-center bg-black/40 p-4">
+    <div class="bg-white rounded p-6 w-full max-w-md space-y-3">
+      <h2 id="result-title" class="text-xl"></h2>
+      <p id="result-text"></p>
+      <code id="result-flag" class="hidden block bg-background p-2 text-xs text-primary break-all"></code>
+      <button type="button" data-modal-close class="btn">Close</button>
+    </div>
+  </div>
+  <div id="source-modal" class="hidden fixed inset-0 z-70 items-center justify-center bg-black/40 p-4">
+    <div class="bg-white rounded p-4 w-full max-w-4xl max-h-[90vh] flex flex-col gap-3">
+      <div class="flex items-center justify-between gap-2">
+        <h2 class="text-xl">Backend source</h2>
+        <button type="button" data-source-close class="btn w-fit px-3">Close</button>
+      </div>
+      <p>The server code behind this shop. Read it and find the flaw.</p>
+      <div id="source-tabs" class="flex flex-wrap gap-2"></div>
+      <div class="flex-1 overflow-auto border border-border bg-background text-xs font-mono">
+        <div class="flex min-w-max">
+          <pre id="source-gutter" class="p-3 text-right text-gray-400 select-none"></pre>
+          <pre id="source-code" class="p-3 text-primary"></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/common.js"></script>
+  <script src="./js/source.js"></script>
+  <script>
+    initApp(false);
+  </script>
+</body>
+</html>
