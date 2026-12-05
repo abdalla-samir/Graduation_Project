@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="ResponseManipulationLab.ApiService/ResponseManipulationLab.ApiService.csproj" />
+  <Project Path="ResponseManipulationLab.AppHost/ResponseManipulationLab.AppHost.csproj" />
+  <Project Path="ResponseManipulationLab.ServiceDefaults/ResponseManipulationLab.ServiceDefaults.csproj" />
+</Solution>

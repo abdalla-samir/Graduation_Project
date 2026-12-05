@@ -1,0 +1,6 @@
+@Awarex0tplab_HostAddress = http://localhost:5117
+
+GET {{Awarex0tplab_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

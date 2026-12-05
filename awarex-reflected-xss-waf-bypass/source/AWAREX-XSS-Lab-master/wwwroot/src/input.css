@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@source "../../Controllers";
+
+@theme {
+    --color-primary: #1f2a44;
+    --color-secondary: #2563eb;
+    --color-secondary-hover: #1d4ed8;
+    --color-surface: #14213d;
+    --color-background: #f1f5f9;
+    --color-text-primary: #1f2a44;
+    --color-text-secondary: #424753;
+    --color-border: #c7c9ca;
+    --color-danger: #dc2626;
+    --color-cta: #e67a00;
+    --color-cta-hover: #cc6d00;
+}
+
+@layer base {
+    h1,
+    h2,
+    h3 {
+        @apply text-primary;
+    }
+    h1 {
+        @apply text-[30px] font-bold;
+    }
+    h2 {
+        @apply text-[26px] font-bold;
+    }
+    h3 {
+        @apply text-[16px] font-medium;
+    }
+    p {
+        @apply text-[14px] text-text-secondary;
+    }
+    li {
+        @apply text-sm;
+    }
+    main {
+        @apply bg-background;
+    }
+    input:not(input[type="checkbox"]) {
+        @apply border border-border p-2 outline-none w-full;
+    }
+    label {
+        @apply block;
+    }
+    label span {
+        @apply mb-1;
+    }
+    input[type="checkbox"] {
+        @apply cursor-pointer;
+    }
+    input[type="checkbox"] + span {
+        @apply ml-2;
+    }
+}
+
+@layer components {
+    .btn {
+        @apply border border-border w-full p-2 transition rounded cursor-pointer block text-[16px] text-center;
+    }
+    .btn-primary {
+        @apply bg-cta hover:bg-cta-hover border-none text-white;
+    }
+    .btn-secondary {
+        @apply bg-secondary hover:bg-secondary-hover text-white;
+    }
+    .link {
+        @apply text-secondary text-xs hover:underline;
+    }
+    .card {
+        @apply p-4 rounded bg-white;
+    }
+    .responsive-flex {
+        @apply flex md:flex-row flex-col;
+    }
+    .section-padding {
+        @apply p-4 md:p-6 lg:p-8 space-y-4;
+    }
+    .grid-4 {
+        @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4;
+    }
+    .grid-3 {
+        @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4;
+    }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "awarex0tplab",
+  "private": true,
+  "scripts": {
+    "css": "tailwindcss -i ./wwwroot/src/input.css -o ./wwwroot/src/output.css --minify",
+    "css:watch": "tailwindcss -i ./wwwroot/src/input.css -o ./wwwroot/src/output.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.11",
+    "tailwindcss": "^4.1.11"
+  }
+}

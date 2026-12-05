@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" class="h-full antialiased">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enter Code · Aurelia University</title>
+<link rel="stylesheet" href="./src/output.css">
+</head>
+<body class="min-h-full bg-surface">
+  <main class="relative min-h-screen flex items-center overflow-hidden bg-surface">
+    <img src="./img/campus.svg" alt="" class="absolute inset-0 w-full h-full object-cover opacity-80">
+    <div class="absolute inset-0 bg-linear-to-r from-surface/85 via-surface/50 to-surface/30"></div>
+    <div class="relative w-full max-w-6xl mx-auto p-4 md:p-8 grid lg:grid-cols-2 gap-8 items-center">
+      <div class="hidden lg:block text-white space-y-6">
+        <a href="./index.html" class="flex items-center gap-3 text-white"><svg class="w-20 h-20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="m8.5 11.5 3.5-2 3.5 2-3.5 2z"/><path d="M10 13v2.2c1.2.8 2.8.8 4 0V13"/></svg><span class="text-4xl font-bold leading-tight">Aurelia<br>University</span></a>
+        <p class="text-white text-lg">Knowledge Today.<br>A Greater Tomorrow.</p>
+      </div>
+      <div class="w-full max-w-md justify-self-center lg:justify-self-end space-y-4">
+        <a href="./index.html" class="lg:hidden flex items-center justify-center gap-2 text-white"><svg class="w-10 h-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="m8.5 11.5 3.5-2 3.5 2-3.5 2z"/><path d="M10 13v2.2c1.2.8 2.8.8 4 0V13"/></svg><span class="text-2xl font-bold">Aurelia University</span></a>
+        <div class="rounded-xl border border-white/15 bg-surface/80 backdrop-blur p-6 md:p-8 space-y-4 text-white">
+          <div>
+            <h2 class="text-white">Verify your identity</h2>
+            <p class="text-white/70">Enter the 4-digit code we sent to your university email.</p>
+          </div>
+          <p id="expiry" class="text-sm text-white/80"></p>
+          <form id="code-form" class="space-y-3">
+          <label>
+            <span class="text-sm text-white/80">Verification code</span>
+            <div class="relative">
+              <span class="absolute left-3 top-1/2 -translate-y-1/2 text-white/60"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span>
+              <input id="code" name="code" type="text" placeholder="1234" autocomplete="off" required inputmode="numeric" maxlength="4" class="pl-10 bg-white/10 border-white/20 text-white placeholder:text-white/50 rounded">
+            </div>
+          </label>
+          <div id="msg-box" class="hidden rounded bg-white px-3 py-2"><p id="msg"></p></div>
+            <button type="submit" class="btn btn-primary text-lg">Verify</button>
+          </form>
+          <p class="text-xs text-white/70 text-center"><a href="./login.html" class="text-blue-300 hover:underline">Back to sign in</a> · <a href="./mail.html" class="text-blue-300 hover:underline" target="_blank">Demo mailbox (player)</a></p>
+        </div>
+        <p class="text-center"><button type="button" data-source-open class="text-white/70 text-xs hover:underline cursor-pointer">View backend source</button></p>
+        <p class="text-center text-white/60 text-xs">Training lab environment. No real student records are used.</p>
+      </div>
+    </div>
+  </main>
+
+  <div id="flag-modal" class="hidden fixed inset-0 z-70 items-center justify-center bg-black/40 p-4">
+    <div class="bg-white rounded p-6 w-full max-w-md space-y-3">
+      <h2 class="text-xl">Submit Flag</h2>
+      <p>Paste the flag you found.</p>
+      <form id="flag-form" class="space-y-2">
+        <input id="flag-input" autocomplete="off" placeholder="LAB{...}" required>
+        <button type="submit" class="btn btn-secondary">Check</button>
+      </form>
+      <button type="button" data-modal-close class="btn">Close</button>
+    </div>
+  </div>
+  <div id="result-modal" class="hidden fixed inset-0 z-70 items-center justify-center bg-black/40 p-4">
+    <div class="bg-white rounded p-6 w-full max-w-md space-y-3">
+      <h2 id="result-title" class="text-xl"></h2>
+      <p id="result-text"></p>
+      <code id="result-flag" class="hidden block bg-background p-2 text-xs text-primary break-all"></code>
+      <button type="button" data-modal-close class="btn">Close</button>
+    </div>
+  </div>
+  <div id="source-modal" class="hidden fixed inset-0 z-70 items-center justify-center bg-black/40 p-4">
+    <div class="bg-white rounded p-4 w-full max-w-4xl max-h-[90vh] flex flex-col gap-3">
+      <div class="flex items-center justify-between gap-2">
+        <h2 class="text-xl">Backend source</h2>
+        <button type="button" data-source-close class="btn w-fit px-3">Close</button>
+      </div>
+      <p>The server code behind this portal. Read it and find the flaw.</p>
+      <div id="source-tabs" class="flex flex-wrap gap-2"></div>
+      <div class="flex-1 overflow-auto border border-border bg-background text-xs font-mono">
+        <div class="flex min-w-max">
+          <pre id="source-gutter" class="p-3 text-right text-gray-400 select-none"></pre>
+          <pre id="source-code" class="p-3 text-primary"></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="./js/common.js"></script>
+  <script src="./js/source.js"></script>
+  <script src="./js/verify.js"></script>
+  <script>
+
+  </script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+@AwarexCouponlab_HostAddress = http://localhost:5232
+
+GET {{AwarexCouponlab_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
